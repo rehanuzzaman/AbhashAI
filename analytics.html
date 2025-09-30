@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AbhashAI | Analytics & Reports</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/analytics.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="logo-text">AbhashAI</div>
+            </div>
+            
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a href="index.html">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="riskzones.html">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span>Risk Zones</span>
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="analytics.html">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="relief.html">
+                        <i class="fas fa-hands-helping"></i>
+                        <span>Relief Operations</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="resources.html">
+                        <i class="fas fa-boxes"></i>
+                        <span>Resources</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="settings.html">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <div class="system-status">
+                    <div class="status-indicator online"></div>
+                    <span>System Online</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <h1>Analytics & Reports</h1>
+                    <div class="last-updated">Last updated: <span id="lastUpdated">Just now</span></div>
+                </div>
+                <div class="header-right">
+                    <div class="time-filter">
+                        <select id="timeRange">
+                            <option value="7d">Last 7 Days</option>
+                            <option value="30d" selected>Last 30 Days</option>
+                            <option value="90d">Last 90 Days</option>
+                            <option value="1y">Last Year</option>
+                        </select>
+                    </div>
+                    <button class="btn-primary" id="exportReport">
+                        <i class="fas fa-download"></i>
+                        Export Report
+                    </button>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Bangladesh+Admin&background=4361ee&color=fff" alt="User">
+                        <span>Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Analytics Overview -->
+            <section class="analytics-overview">
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="metric-info">
+                        <h3 id="totalIncidents">156</h3>
+                        <p>Total Incidents</p>
+                        <div class="metric-trend up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>12% increase</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="metric-info">
+                        <h3 id="totalAffected">2.3M</h3>
+                        <p>People Affected</p>
+                        <div class="metric-trend up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>8% increase</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-taka-sign"></i>
+                    </div>
+                    <div class="metric-info">
+                        <h3 id="economicLoss">৳125Cr</h3>
+                        <p>Economic Loss</p>
+                        <div class="metric-trend up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>15% increase</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="metric-info">
+                        <h3 id="avgResponse">4.2h</h3>
+                        <p>Avg Response Time</p>
+                        <div class="metric-trend down">
+                            <i class="fas fa-arrow-down"></i>
+                            <span>5% improvement</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Grid -->
+            <section class="charts-grid">
+                <!-- Incident Trend Chart -->
+                <div class="chart-card large">
+                    <div class="card-header">
+                        <h2>Disaster Incident Trends</h2>
+                        <div class="card-actions">
+                            <button class="btn-icon" id="refreshTrendChart"><i class="fas fa-sync-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="chart-container">
+                            <canvas id="incidentTrendChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Regional Impact -->
+                <div class="chart-card">
+                    <div class="card-header">
+                        <h2>Regional Impact Analysis</h2>
+                        <div class="card-actions">
+                            <button class="btn-icon" id="refreshRegionalChart"><i class="fas fa-sync-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="chart-container">
+                            <canvas id="regionalImpactChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Disaster Type Distribution -->
+                <div class="chart-card">
+                    <div class="card-header">
+                        <h2>Disaster Type Distribution</h2>
+                        <div class="card-actions">
+                            <button class="btn-icon" id="refreshDistributionChart"><i class="fas fa-sync-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="chart-container">
+                            <canvas id="disasterTypeChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Response Metrics -->
+                <div class="chart-card">
+                    <div class="card-header">
+                        <h2>Response Performance</h2>
+                        <div class="card-actions">
+                            <button class="btn-icon" id="refreshResponseChart"><i class="fas fa-sync-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="chart-container">
+                            <canvas id="responseMetricsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Economic Impact -->
+                <div class="chart-card">
+                    <div class="card-header">
+                        <h2>Economic Impact Analysis</h2>
+                        <div class="card-actions">
+                            <button class="btn-icon" id="refreshEconomicChart"><i class="fas fa-sync-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="chart-container">
+                            <canvas id="economicImpactChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seasonal Pattern -->
+                <div class="chart-card">
+                    <div class="card-header">
+                        <h2>Seasonal Patterns</h2>
+                        <div class="card-actions">
+                            <button class="btn-icon" id="refreshSeasonalChart"><i class="fas fa-sync-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="chart-container">
+                            <canvas id="seasonalPatternChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Detailed Reports -->
+            <section class="reports-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Detailed Incident Reports</h2>
+                        <div class="card-actions">
+                            <button class="btn-icon" id="refreshReports"><i class="fas fa-sync-alt"></i></button>
+                            <button class="btn-icon" id="filterReports"><i class="fas fa-filter"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="reports-table-container">
+                            <table class="reports-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Disaster Type</th>
+                                        <th>Location</th>
+                                        <th>Severity</th>
+                                        <th>Affected</th>
+                                        <th>Response Time</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reportsTableBody">
+                                    <!-- Reports will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/analytics.js"></script>
+</body>
+</html>

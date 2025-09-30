@@ -1,0 +1,31 @@
+{
+  "dashboard": {
+    "title": "AbhashAI Bangladesh Disaster Management",
+    "version": "2.1.0",
+    "lastUpdated": "2024-01-15T14:30:00Z"
+  },
+  "stats": {
+    "activeAlerts": 12,
+    "affectedPeople": 2300000,
+    "activeShelters": 156,
+    "responseTeams": 89,
+    "economicLoss": 125000000,
+    "resolvedIncidents": 45
+  },
+  "alerts": [
+    {
+      "id": 1,
+      "title": "Flood Warning - Northern Districts",
+      "description": "Heavy rainfall expected in Rangpur and Sylhet divisions in next 48 hours",
+      "type": "warning",
+      "priority": "high",
+      "location": "Rangpur, Sylhet",
+      "time": "2 hours ago"
+    }
+  ],
+  "disasterDistribution": {
+    "labels": ["Floods", "Cyclones", "Landslides", "River Erosion", "Drought"],
+    "data": [45, 25, 15, 10, 5],
+    "colors": ["#4361ee", "#4cc9f0", "#f72585", "#e63946", "#7209b7"]
+  }
+}

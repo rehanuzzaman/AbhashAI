@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AbhashAI | Settings & Configuration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/settings.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="logo-text">AbhashAI</div>
+            </div>
+            
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a href="index.html">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="riskzones.html">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span>Risk Zones</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="analytics.html">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="relief.html">
+                        <i class="fas fa-hands-helping"></i>
+                        <span>Relief Operations</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="resources.html">
+                        <i class="fas fa-boxes"></i>
+                        <span>Resources</span>
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="settings.html">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <div class="system-status">
+                    <div class="status-indicator online"></div>
+                    <span>System Online</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <h1>System Settings & Configuration</h1>
+                    <div class="last-updated">Last updated: <span id="lastUpdated">Just now</span></div>
+                </div>
+                <div class="header-right">
+                    <div class="settings-controls">
+                        <button class="btn-secondary" id="resetSettings">
+                            <i class="fas fa-undo"></i>
+                            Reset to Default
+                        </button>
+                        <button class="btn-primary" id="saveSettings">
+                            <i class="fas fa-save"></i>
+                            Save Changes
+                        </button>
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Bangladesh+Admin&background=4361ee&color=fff" alt="User">
+                        <span>Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Settings Navigation -->
+            <section class="settings-navigation">
+                <div class="nav-tabs">
+                    <button class="nav-tab active" data-tab="general">
+                        <i class="fas fa-sliders-h"></i>
+                        General
+                    </button>
+                    <button class="nav-tab" data-tab="notifications">
+                        <i class="fas fa-bell"></i>
+                        Notifications
+                    </button>
+                    <button class="nav-tab" data-tab="data-management">
+                        <i class="fas fa-database"></i>
+                        Data Management
+                    </button>
+                    <button class="nav-tab" data-tab="users">
+                        <i class="fas fa-users"></i>
+                        Users & Roles
+                    </button>
+                    <button class="nav-tab" data-tab="system">
+                        <i class="fas fa-server"></i>
+                        System
+                    </button>
+                    <button class="nav-tab" data-tab="api">
+                        <i class="fas fa-code"></i>
+                        API & Integration
+                    </button>
+                </div>
+            </section>
+
+            <!-- Settings Content -->
+            <section class="settings-content">
+                <!-- General Settings -->
+                <div class="settings-tab active" id="general-tab">
+                    <div class="settings-section">
+                        <h2>General Settings</h2>
+                        <div class="settings-grid">
+                            <div class="setting-item">
+                                <label for="systemLanguage">System Language</label>
+                                <select id="systemLanguage">
+                                    <option value="en">English</option>
+                                    <option value="bn">Bangla (বাংলা)</option>
+                                    <option value="en-bn">English & Bangla</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label for="timezone">Timezone</label>
+                                <select id="timezone">
+                                    <option value="Asia/Dhaka" selected>Bangladesh Standard Time (BST)</option>
+                                    <option value="UTC">UTC</option>
+                                    <option value="Asia/Kolkata">India Standard Time</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label for="dateFormat">Date Format</label>
+                                <select id="dateFormat">
+                                    <option value="dd/mm/yyyy">DD/MM/YYYY</option>
+                                    <option value="mm/dd/yyyy">MM/DD/YYYY</option>
+                                    <option value="yyyy-mm-dd">YYYY-MM-DD</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label for="refreshRate">Auto-refresh Rate</label>
+                                <select id="refreshRate">
+                                    <option value="5">5 seconds</option>
+                                    <option value="10">10 seconds</option>
+                                    <option value="30">30 seconds</option>
+                                    <option value="60">1 minute</option>
+                                    <option value="0">Manual refresh only</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h2>Display Settings</h2>
+                        <div class="settings-grid">
+                            <div class="setting-item">
+                                <label for="theme">Theme</label>
+                                <select id="theme">
+                                    <option value="dark">Dark Theme</option>
+                                    <option value="light">Light Theme</option>
+                                    <option value="auto">Auto (System)</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label for="mapProvider">Default Map Provider</label>
+                                <select id="mapProvider">
+                                    <option value="openstreetmap">OpenStreetMap</option>
+                                    <option value="google">Google Maps</option>
+                                    <option value="bing">Bing Maps</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label for="defaultView">Default Dashboard View</label>
+                                <select id="defaultView">
+                                    <option value="overview">Overview</option>
+                                    <option value="detailed">Detailed</option>
+                                    <option value="minimal">Minimal</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h2>Regional Settings</h2>
+                        <div class="settings-grid">
+                            <div class="setting-item">
+                                <label for="defaultRegion">Default Region</label>
+                                <select id="defaultRegion">
+                                    <option value="all">All Bangladesh</option>
+                                    <option value="dhaka">Dhaka Division</option>
+                                    <option value="chattogram">Chattogram Division</option>
+                                    <option value="sylhet">Sylhet Division</option>
+                                    <option value="rangpur">Rangpur Division</option>
+                                    <option value="khulna">Khulna Division</option>
+                                    <option value="barishal">Barishal Division</option>
+                                    <option value="rajshahi">Rajshahi Division</option>
+                                    <option value="mymensingh">Mymensingh Division</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label for="disasterTypes">Monitor Disaster Types</label>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="disasterTypes" value="flood" checked>
+                                        <span class="checkmark"></span>
+                                        Floods
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="disasterTypes" value="cyclone" checked>
+                                        <span class="checkmark"></span>
+                                        Cyclones
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="disasterTypes" value="landslide" checked>
+                                        <span class="checkmark"></span>
+                                        Landslides
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="disasterTypes" value="earthquake">
+                                        <span class="checkmark"></span>
+                                        Earthquakes
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="disasterTypes" value="drought">
+                                        <span class="checkmark"></span>
+                                        Drought
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notifications Settings -->
+                <div class="settings-tab" id="notifications-tab">
+                    <div class="settings-section">
+                        <h2>Notification Preferences</h2>
+                        <div class="settings-grid">
+                            <div class="setting-item">
+                                <label for="emailNotifications">Email Notifications</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="emailNotifications" checked>
+                                    <span class="slider"></span>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <label for="pushNotifications">Push Notifications</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="pushNotifications" checked>
+                                    <span class="slider"></span>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <label for="smsNotifications">SMS Alerts</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="smsNotifications">
+                                    <span class="slider"></span>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <label for="soundAlerts">Sound Alerts</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="soundAlerts" checked>
+                                    <span class="slider"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h2>Alert Thresholds</h2>
+                        <div class="settings-grid">
+                            <div class="setting-item">
+                                <label for="highRiskThreshold">High Risk Threshold</label>
+                                <input type="number" id="highRiskThreshold" value="75" min="0" max="100">
+                                <span class="input-suffix">%</span>
+                            </div>
+                            <div class="setting-item">
+                                <label for="mediumRiskThreshold">Medium Risk Threshold</label>
+                                <input type="number" id="mediumRiskThreshold" value="50" min="0" max="100">
+                                <span class="input-suffix">%</span>
+                            </div>
+                            <div class="setting-item">
+                                <label for="lowStockThreshold">Low Stock Threshold</label>
+                                <input type="number" id="lowStockThreshold" value="20" min="0" max="100">
+                                <span class="input-suffix">%</span>
+                            </div>
+                            <div class="setting-item">
+                                <label for="criticalStockThreshold">Critical Stock Threshold</label>
+                                <input type="number" id="criticalStockThreshold" value="10" min="0" max="100">
+                                <span class="input-suffix">%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h2>Emergency Contacts</h2>
+                        <div class="settings-grid">
+                            <div class="setting-item full-width">
+                                <label for="emergencyContacts">Emergency Contact Numbers</label>
+                                <textarea id="emergencyContacts" placeholder="Enter emergency contact numbers (one per line)">
++8801712345678
++8801812345678
++8801912345678
+999 (National Emergency Service)
+                                </textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Management -->
+                <div class="settings-tab" id="data-management-tab">
+                    <div class="settings-section">
+                        <h2>Data Management</h2>
+                        <div class="settings-grid">
+                            <div class="setting-item">
+                                <label for="dataRetention">Data Retention Period</label>
+                                <select id="dataRetention">
+                                    <option value="30">30 days</option>
+                                    <option value="90">90 days</option>
+                                    <option value="365" selected>1 year</option>
+                                    <option value="730">2 years</option>
+                                    <option value="0">Keep forever</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label for="autoBackup">Auto Backup</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="autoBackup" checked>
+                                    <span class="slider"></span>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <label for="backupFrequency">Backup Frequency</label>
+                                <select id="backupFrequency">
+                                    <option value="daily">Daily</option>
+                                    <option value="weekly" selected>Weekly</option>
+                                    <option value="monthly">Monthly</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label for="backupLocation">Backup Location</label>
+                                <select id="backupLocation">
+                                    <option value="local">Local Server</option>
+                                    <option value="cloud" selected>Cloud Storage</option>
+                                    <option value="both">Both</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h2>Data Export</h2>
+                        <div class="settings-grid">
+                            <div class="setting-item">
+                                <label for="exportFormat">Default Export Format</label>
+                                <select id="exportFormat">
+                                    <option value="pdf">PDF</option>
+                                    <option value="excel" selected>Excel</option>
+                                    <option value="csv">CSV</option>
+                                    <option value="json">JSON</option>
+                                </select>
+                            </div>
+                            <div class="setting-item">
+                                <label for="includeSensitive">Include Sensitive Data</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="includeSensitive">
+                                    <span class="slider"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h2>Data Actions</h2>
+                        <div class="action-buttons">
+                            <button class="btn-action" id="exportAllData">
+                                <i class="fas fa-download"></i>
+                                Export All Data
+                            </button>
+                            <button class="btn-action" id="clearCache">
+                                <i class="fas fa-broom"></i>
+                                Clear Cache
+                            </button>
+                            <button class="btn-action danger" id="purgeOldData">
+                                <i class="fas fa-trash"></i>
+                                Purge Old Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users & Roles -->
+                <div class="settings-tab" id="users-tab">
+                    <div class="settings-section">
+                        <h2>User Management</h2>
+                        <div class="users-list">
+                            <div class="user-item">
+                                <div class="user-info">
+                                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=4361ee&color=fff" alt="User">
+                                    <div class="user-details">
+                                        <div class="user-name">Admin User</div>
+                                        <div class="user-role">Administrator</div>
+                                    </div>
+                                </div>
+                                <div class="user-actions">
+                                    <button class="btn-table primary">
+                                        <i class="fas fa-edit"></i>
+                                        Edit
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="user-item">
+                                <div class="user-info">
+                                    <img src="https://ui-avatars.com/api/?name=Manager+User&background=f72585&color=fff" alt="User">
+                                    <div class="user-details">
+                                        <div class="user-name">Manager User</div>
+                                        <div class="user-role">Manager</div>
+                                    </div>
+                                </div>
+                                <div class="user-actions">
+                                    <button class="btn-table primary">
+                                        <i class="fas fa-edit"></i>
+                                        Edit
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="user-item">
+                                <div class="user-info">
+                                    <img src="https://ui-avatars.com/api/?name=Viewer+User&background=4cc9f0&color=fff" alt="User">
+                                    <div class="user-details">
+                                        <div class="user-name">Viewer User</div>
+                                        <div class="user-role">Viewer</div>
+                                    </div>
+                                </div>
+                                <div class="user-actions">
+                                    <button class="btn-table primary">
+                                        <i class="fas fa-edit"></i>
+                                        Edit
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-primary" id="addUser">
+                            <i class="fas fa-user-plus"></i>
+                            Add New User
+                        </button>
+                    </div>
+
+                    <div class="settings-section">
+                        <h2>Role Permissions</h2>
+                        <div class="permissions-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Permission</th>
+                                        <th>Administrator</th>
+                                        <th>Manager</th>
+                                        <th>Viewer</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>View Dashboard</td>
+                                        <td><i class="fas fa-check success"></i></td>
+                                        <td><i class="fas fa-check success"></i></td>
+                                        <td><i class="fas fa-check success"></i></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Manage Operations</td>
+                                        <td><i class="fas fa-check success"></i></td>
+                                        <td><i class="fas fa-check success"></i></td>
+                                        <td><i class="fas fa-times danger"></i></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Manage Resources</td>
+                                        <td><i class="fas fa-check success"></i></td>
+                                        <td><i class="fas fa-check success"></i></td>
+                                        <td><i class="fas fa-times danger"></i></td>
+                                    </tr>
+                                    <tr>
+                                        <td>System Settings</td>
+                                        <td><i class="fas fa-check success"></i></td>
+                                        <td><i class="fas fa-times danger"></i></td>
+                                        <td><i class="fas fa-times danger"></i></td>
+                                    </tr>
+                                    <tr>
+                                        <td>User Management</td>
+                                        <td><i class="fas fa-check success"></i></td>
+                                        <td><i class="fas fa-times danger"></i></td>
+                                        <td><i class="fas fa-times danger"></i></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Settings -->
+                <div class="settings-tab" id="system-tab">
+                    <div class="settings-section">
+                        <h2>System Information</h2>
+                        <div class="system-info">
+                            <div class="info-item">
+                                <label>System Version</label>
+                                <span>v2.1.0</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Last Update</label>
+                                <span id="systemLastUpdate">2024-01-15 14:30:00</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Database Status</label>
+                                <span class="status-badge success">Connected</span>
+                            </div>
+                            <div class="info-item">
+                                <label>API Status</label>
+                                <span class="status-badge success">Online</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Server Uptime</label>
+                                <span id="serverUptime">15 days, 2 hours</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Memory Usage</label>
+                                <span id="memoryUsage">45%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h2>System Maintenance</h2>
+                        <div class="settings-grid">
+                            <div class="setting-item">
+                                <label for="maintenanceMode">Maintenance Mode</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="maintenanceMode">
+                                    <span class="slider"></span>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <label for="autoUpdates">Automatic Updates</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="autoUpdates" checked>
+                                    <span class="slider"></span>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <label for="errorReporting">Error Reporting</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="errorReporting" checked>
+                                    <span class="slider"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h2>System Actions</h2>
+                        <div class="action-buttons">
+                            <button class="btn-action" id="checkUpdates">
+                                <i class="fas fa-sync"></i>
+                                Check for Updates
+                            </button>
+                            <button class="btn-action" id="systemRestart">
+                                <i class="fas fa-redo"></i>
+                                Restart System
+                            </button>
+                            <button class="btn-action danger" id="systemShutdown">
+                                <i class="fas fa-power-off"></i>
+                                Shutdown System
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- API & Integration -->
+                <div class="settings-tab" id="api-tab">
+                    <div class="settings-section">
+                        <h2>API Configuration</h2>
+                        <div class="settings-grid">
+                            <div class="setting-item">
+                                <label for="apiEnabled">API Enabled</label>
+                                <div class="toggle-switch">
+                                    <input type="checkbox" id="apiEnabled" checked>
+                                    <span class="slider"></span>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <label for="apiRateLimit">API Rate Limit</label>
+                                <input type="number" id="apiRateLimit" value="1000" min="10" max="10000">
+                                <span class="input-suffix">requests/hour</span>
+                            </div>
+                            <div class="setting-item">
+                                <label for="apiKey">API Key</label>
+                                <div class="input-with-action">
+                                    <input type="password" id="apiKey" value="sk_bd_********************************" readonly>
+                                    <button class="btn-icon" id="revealApiKey">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h2>External Integrations</h2>
+                        <div class="integration-list">
+                            <div class="integration-item">
+                                <div class="integration-info">
+                                    <div class="integration-icon">
+                                        <i class="fas fa-satellite-dish"></i>
+                                    </div>
+                                    <div class="integration-details">
+                                        <div class="integration-name">Bangladesh Meteorological Department</div>
+                                        <div class="integration-status">Connected</div>
+                                    </div>
+                                </div>
+                                <div class="integration-actions">
+                                    <button class="btn-table primary">
+                                        <i class="fas fa-cog"></i>
+                                        Configure
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="integration-item">
+                                <div class="integration-info">
+                                    <div class="integration-icon">
+                                        <i class="fas fa-water"></i>
+                                    </div>
+                                    <div class="integration-details">
+                                        <div class="integration-name">Flood Forecasting Center</div>
+                                        <div class="integration-status">Connected</div>
+                                    </div>
+                                </div>
+                                <div class="integration-actions">
+                                    <button class="btn-table primary">
+                                        <i class="fas fa-cog"></i>
+                                        Configure
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="integration-item">
+                                <div class="integration-info">
+                                    <div class="integration-icon">
+                                        <i class="fas fa-truck"></i>
+                                    </div>
+                                    <div class="integration-details">
+                                        <div class="integration-name">Logistics Partner API</div>
+                                        <div class="integration-status">Disconnected</div>
+                                    </div>
+                                </div>
+                                <div class="integration-actions">
+                                    <button class="btn-table primary">
+                                        <i class="fas fa-cog"></i>
+                                        Configure
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h2>Webhook Configuration</h2>
+                        <div class="settings-grid">
+                            <div class="setting-item full-width">
+                                <label for="webhookUrl">Webhook URL</label>
+                                <input type="url" id="webhookUrl" placeholder="https://api.example.com/webhook">
+                            </div>
+                            <div class="setting-item">
+                                <label for="webhookEvents">Webhook Events</label>
+                                <select id="webhookEvents" multiple>
+                                    <option value="disaster_alert">Disaster Alerts</option>
+                                    <option value="resource_low">Low Resources</option>
+                                    <option value="operation_update">Operation Updates</option>
+                                    <option value="system_alert">System Alerts</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/settings.js"></script>
+</body>
+</html>

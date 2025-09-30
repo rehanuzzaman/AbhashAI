@@ -1,0 +1,27 @@
+{
+  "resources": {
+    "title": "Bangladesh Resources Management",
+    "lastUpdated": "2024-01-15T14:30:00Z",
+    "settings": {
+      "lowStockThreshold": 10,
+      "criticalStockThreshold": 5,
+      "autoReorder": true,
+      "notifications": true
+    }
+  },
+  "inventory": [
+    {
+      "id": 1,
+      "category": "Food Supplies",
+      "status": "adequate",
+      "value": 25000000
+    }
+  ],
+  "distribution": {
+    "sylhet": 45000,
+    "rangpur": 38000,
+    "chattogram": 42000,
+    "dhaka": 52000,
+    "khulna": 28000
+  }
+}

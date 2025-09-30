@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AbhashAI | Risk Zones Map</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/riskzone.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="logo-text">AbhashAI</div>
+            </div>
+            
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a href="index.html">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="riskzones.html">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span>Risk Zones</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="analytics.html">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="relief.html">
+                        <i class="fas fa-hands-helping"></i>
+                        <span>Relief Operations</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="resources.html">
+                        <i class="fas fa-boxes"></i>
+                        <span>Resources</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="settings.html">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <div class="system-status">
+                    <div class="status-indicator online"></div>
+                    <span>System Online</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <h1>Bangladesh Risk Zones Map</h1>
+                    <div class="last-updated">Last updated: <span id="lastUpdated">Just now</span></div>
+                </div>
+                <div class="header-right">
+                    <div class="map-controls">
+                        <button class="btn-secondary" id="toggleSatellite">
+                            <i class="fas fa-satellite"></i>
+                            Satellite
+                        </button>
+                        <button class="btn-primary" id="refreshMap">
+                            <i class="fas fa-sync-alt"></i>
+                            Refresh
+                        </button>
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Bangladesh+Admin&background=4361ee&color=fff" alt="User">
+                        <span>Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Controls Panel -->
+            <section class="controls-panel">
+                <div class="filter-group">
+                    <div class="filter-item">
+                        <label for="disasterType">Disaster Type:</label>
+                        <select id="disasterType">
+                            <option value="all">All Types</option>
+                            <option value="flood">Flood</option>
+                            <option value="cyclone">Cyclone</option>
+                            <option value="landslide">Landslide</option>
+                            <option value="earthquake">Earthquake</option>
+                            <option value="river-erosion">River Erosion</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label for="riskLevel">Risk Level:</label>
+                        <select id="riskLevel">
+                            <option value="all">All Levels</option>
+                            <option value="extreme">Extreme</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label for="division">Division:</label>
+                        <select id="division">
+                            <option value="all">All Divisions</option>
+                            <option value="dhaka">Dhaka</option>
+                            <option value="chattogram">Chattogram</option>
+                            <option value="khulna">Khulna</option>
+                            <option value="rajshahi">Rajshahi</option>
+                            <option value="barishal">Barishal</option>
+                            <option value="sylhet">Sylhet</option>
+                            <option value="rangpur">Rangpur</option>
+                            <option value="mymensingh">Mymensingh</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="view-controls">
+                    <button class="btn-icon" id="zoomIn" title="Zoom In">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                    <button class="btn-icon" id="zoomOut" title="Zoom Out">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <button class="btn-icon" id="resetView" title="Reset View">
+                        <i class="fas fa-crosshairs"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Stats Overview -->
+            <section class="risk-stats">
+                <div class="stat-card">
+                    <div class="stat-icon extreme-risk">
+                        <i class="fas fa-radiation"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="extremeZones">8</h3>
+                        <p>Extreme Risk Zones</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon high-risk">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="highZones">15</h3>
+                        <p>High Risk Zones</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon affected-areas">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="affectedAreas">156</h3>
+                        <p>Affected Areas</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon active-alerts">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="activeAlerts">12</h3>
+                        <p>Active Alerts</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Map and Details -->
+            <section class="map-section">
+                <div class="map-container">
+                    <div id="bangladeshMap"></div>
+                    
+                    <!-- Map Legend -->
+                    <div class="map-legend">
+                        <h4>Risk Level Legend</h4>
+                        <div class="legend-item">
+                            <span class="legend-color extreme"></span>
+                            <span>Extreme Risk</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color high"></span>
+                            <span>High Risk</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color medium"></span>
+                            <span>Medium Risk</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color low"></span>
+                            <span>Low Risk</span>
+                        </div>
+                    </div>
+
+                    <!-- Layer Control -->
+                    <div class="layer-control">
+                        <h4>Map Layers</h4>
+                        <div class="layer-options">
+                            <label class="layer-option">
+                                <input type="checkbox" id="floodLayer" checked>
+                                <span class="checkmark"></span>
+                                Flood Zones
+                            </label>
+                            <label class="layer-option">
+                                <input type="checkbox" id="cycloneLayer" checked>
+                                <span class="checkmark"></span>
+                                Cyclone Zones
+                            </label>
+                            <label class="layer-option">
+                                <input type="checkbox" id="landslideLayer" checked>
+                                <span class="checkmark"></span>
+                                Landslide Zones
+                            </label>
+                            <label class="layer-option">
+                                <input type="checkbox" id="sheltersLayer" checked>
+                                <span class="checkmark"></span>
+                                Shelters
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="zone-details">
+                    <div class="details-header">
+                        <h3>Zone Details</h3>
+                        <button class="btn-icon" id="clearSelection">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="details-content">
+                        <div class="detail-section">
+                            <div class="detail-item">
+                                <label>Selected Zone:</label>
+                                <span id="selectedZone">Click on a zone on the map</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Risk Level:</label>
+                                <span id="zoneRiskLevel" class="risk-badge">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Disaster Type:</label>
+                                <span id="zoneDisasterType">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Population at Risk:</label>
+                                <span id="zonePopulation">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Last Incident:</label>
+                                <span id="zoneLastIncident">-</span>
+                            </div>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>Recent Activities</h4>
+                            <div id="zoneActivities" class="activities-list">
+                                <div class="activity-placeholder">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <p>Select a zone to view activities</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="detail-section">
+                            <h4>Quick Actions</h4>
+                            <div class="action-buttons">
+                                <button class="btn-action" id="viewAlerts">
+                                    <i class="fas fa-bell"></i>
+                                    View Alerts
+                                </button>
+                                <button class="btn-action" id="allocateResources">
+                                    <i class="fas fa-box"></i>
+                                    Allocate Resources
+                                </button>
+                                <button class="btn-action" id="generateReport">
+                                    <i class="fas fa-file-alt"></i>
+                                    Generate Report
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Active Alerts Panel -->
+            <section class="alerts-panel">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Active Zone Alerts</h2>
+                        <div class="card-actions">
+                            <button class="btn-icon" id="refreshAlerts">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div id="alertsList" class="alerts-list">
+                            <!-- Alerts will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/riskzone.js"></script>
+</body>
+</html>

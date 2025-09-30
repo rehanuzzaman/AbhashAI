@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AbhashAI | Resources Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/resources.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="logo-text">AbhashAI</div>
+            </div>
+            
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a href="index.html">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="riskzones.html">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span>Risk Zones</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="analytics.html">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="relief.html">
+                        <i class="fas fa-hands-helping"></i>
+                        <span>Relief Operations</span>
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="resources.html">
+                        <i class="fas fa-boxes"></i>
+                        <span>Resources</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="settings.html">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <div class="system-status">
+                    <div class="status-indicator online"></div>
+                    <span>System Online</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <h1>Resources Management</h1>
+                    <div class="last-updated">Last updated: <span id="lastUpdated">Just now</span></div>
+                </div>
+                <div class="header-right">
+                    <div class="resource-controls">
+                        <button class="btn-secondary" id="filterResources">
+                            <i class="fas fa-filter"></i>
+                            Filter
+                        </button>
+                        <button class="btn-primary" id="addResource">
+                            <i class="fas fa-plus"></i>
+                            Add Resource
+                        </button>
+                        <button class="btn-primary" id="requestSupply">
+                            <i class="fas fa-shopping-cart"></i>
+                            Request Supply
+                        </button>
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Bangladesh+Admin&background=4361ee&color=fff" alt="User">
+                        <span>Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Resources Overview -->
+            <section class="resources-overview">
+                <div class="overview-card">
+                    <div class="overview-icon inventory">
+                        <i class="fas fa-warehouse"></i>
+                    </div>
+                    <div class="overview-info">
+                        <h3 id="totalItems">156K</h3>
+                        <p>Total Items</p>
+                        <div class="overview-trend up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>2.5K new</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-icon critical">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="overview-info">
+                        <h3 id="lowStock">12</h3>
+                        <p>Low Stock Items</p>
+                        <div class="overview-trend down">
+                            <i class="fas fa-arrow-down"></i>
+                            <span>3 resolved</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-icon value">
+                        <i class="fas fa-taka-sign"></i>
+                    </div>
+                    <div class="overview-info">
+                        <h3 id="totalValue">৳8.2Cr</h3>
+                        <p>Total Inventory Value</p>
+                        <div class="overview-trend up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>৳25L added</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-icon distribution">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="overview-info">
+                        <h3 id="activeDistribution">18</h3>
+                        <p>Active Distributions</p>
+                        <div class="overview-trend up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>5 new today</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Resources Grid -->
+            <section class="resources-grid">
+                <!-- Inventory Summary -->
+                <div class="resource-card large">
+                    <div class="card-header">
+                        <h2>Inventory Summary</h2>
+                        <div class="card-actions">
+                            <button class="btn-icon" id="refreshInventory">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                            <button class="btn-icon" id="exportInventory">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="inventory-table-container">
+                            <table class="inventory-table">
+                                <thead>
+                                    <tr>
+                                        <th>Category</th>
+                                        <th>Available</th>
+                                        <th>In Use</th>
+                                        <th>Reserved</th>
+                                        <th>Low Stock</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inventoryTableBody">
+                                    <!-- Inventory data will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stock Level Chart -->
+                <div class="resource-card">
+                    <div class="card-header">
+                        <h2>Stock Levels</h2>
+                        <div class="card-actions">
+                            <button class="btn-icon" id="refreshStockChart">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="chart-container">
+                            <canvas id="stockLevelChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Distribution Map -->
+                <div class="resource-card">
+                    <div class="card-header">
+                        <h2>Resource Distribution</h2>
+                        <div class="card-actions">
+                            <button class="btn-icon" id="refreshDistributionMap">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="distribution-map">
+                            <div class="map-regions">
+                                <div class="region" data-region="sylhet">
+                                    <div class="region-name">Sylhet</div>
+                                    <div class="region-stats">
+                                        <span class="stat-value">45K</span>
+                                        <span class="stat-label">items</span>
+                                    </div>
+                                </div>
+                                <div class="region" data-region="rangpur">
+                                    <div class="region-name">Rangpur</div>
+                                    <div class="region-stats">
+                                        <span class="stat-value">38K</span>
+                                        <span class="stat-label">items</span>
+                                    </div>
+                                </div>
+                                <div class="region" data-region="chattogram">
+                                    <div class="region-name">Chattogram</div>
+                                    <div class="region-stats">
+                                        <span class="stat-value">42K</span>
+                                        <span class="stat-label">items</span>
+                                    </div>
+                                </div>
+                                <div class="region" data-region="dhaka">
+                                    <div class="region-name">Dhaka</div>
+                                    <div class="region-stats">
+                                        <span class="stat-value">52K</span>
+                                        <span class="stat-label">items</span>
+                                    </div>
+                                </div>
+                                <div class="region" data-region="khulna">
+                                    <div class="region-name">Khulna</div>
+                                    <div class="region-stats">
+                                        <span class="stat-value">28K</span>
+                                        <span class="stat-label">items</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Low Stock Alerts -->
+                <div class="resource-card">
+                    <div class="card-header">
+                        <h2>Low Stock Alerts</h2>
+                        <div class="card-actions">
+                            <button class="btn-icon" id="refreshAlerts">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="alerts-list" id="lowStockAlerts">
+                            <!-- Alerts will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Distributions -->
+                <div class="resource-card">
+                    <div class="card-header">
+                        <h2>Recent Distributions</h2>
+                        <div class="card-actions">
+                            <button class="btn-icon" id="refreshDistributions">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="distributions-list" id="recentDistributions">
+                            <!-- Distributions will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Supply Requests -->
+                <div class="resource-card">
+                    <div class="card-header">
+                        <h2>Pending Requests</h2>
+                        <div class="card-actions">
+                            <button class="btn-icon" id="refreshRequests">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="requests-list" id="pendingRequests">
+                            <!-- Requests will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Actions Panel -->
+            <section class="quick-actions">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Quick Actions</h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="action-grid">
+                            <button class="action-card" id="quickRequest">
+                                <div class="action-icon">
+                                    <i class="fas fa-clipboard-list"></i>
+                                </div>
+                                <div class="action-content">
+                                    <h3>Quick Request</h3>
+                                    <p>Create emergency supply request</p>
+                                </div>
+                            </button>
+                            <button class="action-card" id="inventoryCheck">
+                                <div class="action-icon">
+                                    <i class="fas fa-clipboard-check"></i>
+                                </div>
+                                <div class="action-content">
+                                    <h3>Inventory Check</h3>
+                                    <p>Perform stock count and audit</p>
+                                </div>
+                            </button>
+                            <button class="action-card" id="transferResources">
+                                <div class="action-icon">
+                                    <i class="fas fa-exchange-alt"></i>
+                                </div>
+                                <div class="action-content">
+                                    <h3>Transfer Resources</h3>
+                                    <p>Move resources between locations</p>
+                                </div>
+                            </button>
+                            <button class="action-card" id="generateReport">
+                                <div class="action-icon">
+                                    <i class="fas fa-chart-bar"></i>
+                                </div>
+                                <div class="action-content">
+                                    <h3>Stock Report</h3>
+                                    <p>Generate inventory status report</p>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/resources.js"></script>
+</body>
+</html>

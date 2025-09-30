@@ -1,0 +1,27 @@
+{
+  "riskZones": {
+    "title": "Bangladesh Risk Zones Map",
+    "lastUpdated": "2024-01-15T14:30:00Z",
+    "mapSettings": {
+      "center": [23.6850, 90.3563],
+      "zoom": 7,
+      "maxZoom": 12,
+      "minZoom": 6
+    },
+    "layers": {
+      "flood": true,
+      "cyclone": true,
+      "landslide": true,
+      "shelters": true
+    }
+  },
+  "zones": [
+    {
+      "id": 1,
+      "name": "Sylhet Haor Basin",
+      "type": "flood",
+      "riskLevel": "extreme",
+      "division": "sylhet"
+    }
+  ]
+}

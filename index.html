@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AbhashAI | Bangladesh Disaster Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="logo-text">AbhashAI</div>
+            </div>
+            
+            <ul class="nav-links">
+                <li class="nav-item active">
+                    <a href="index.html">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="riskzones.html">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span>Risk Zones</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="analytics.html">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="relief.html">
+                        <i class="fas fa-hands-helping"></i>
+                        <span>Relief Operations</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="resources.html">
+                        <i class="fas fa-boxes"></i>
+                        <span>Resources</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="settings.html">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <div class="system-status">
+                    <div class="status-indicator online"></div>
+                    <span>System Online</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <h1>Bangladesh Disaster Management Dashboard</h1>
+                    <div class="last-updated">Last updated: <span id="lastUpdated">Just now</span></div>
+                </div>
+                <div class="header-right">
+                    <div class="alert-badge">
+                        <i class="fas fa-bell"></i>
+                        <span class="alert-count">3</span>
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Bangladesh+Admin&background=4361ee&color=fff" alt="User">
+                        <span>Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Stats Overview -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon disaster-alerts">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="activeAlerts">12</h3>
+                        <p>Active Alerts</p>
+                    </div>
+                    <div class="stat-trend up">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>2 new</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon affected-people">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="affectedPeople">2.3M</h3>
+                        <p>Affected People</p>
+                    </div>
+                    <div class="stat-trend up">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>5% increase</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon shelters">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="activeShelters">156</h3>
+                        <p>Active Shelters</p>
+                    </div>
+                    <div class="stat-trend down">
+                        <i class="fas fa-arrow-down"></i>
+                        <span>3 closed</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon response-teams">
+                        <i class="fas fa-ambulance"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="responseTeams">89</h3>
+                        <p>Response Teams</p>
+                    </div>
+                    <div class="stat-trend up">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>5 deployed</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Content Grid -->
+            <section class="dashboard-grid">
+                <!-- Emergency Alerts -->
+                <div class="card alerts-card">
+                    <div class="card-header">
+                        <h2>Emergency Alerts</h2>
+                        <div class="card-actions">
+                            <button class="btn-icon" id="refreshAlerts"><i class="fas fa-sync-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div id="emergencyAlerts" class="alerts-list">
+                            <!-- Alerts populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Disaster Distribution -->
+                <div class="card distribution-card">
+                    <div class="card-header">
+                        <h2>Disaster Distribution</h2>
+                        <div class="card-actions">
+                            <button class="btn-icon" id="refreshChart"><i class="fas fa-sync-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="chart-container">
+                            <canvas id="disasterChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activities -->
+                <div class="card activities-card">
+                    <div class="card-header">
+                        <h2>Recent Activities</h2>
+                        <div class="card-actions">
+                            <button class="btn-icon" id="refreshActivities"><i class="fas fa-sync-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div id="activitiesList" class="activities-list">
+                            <!-- Activities populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Regional Status -->
+                <div class="card regional-card">
+                    <div class="card-header">
+                        <h2>Regional Status</h2>
+                        <div class="card-actions">
+                            <button class="btn-icon" id="refreshRegional"><i class="fas fa-sync-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div id="regionalStatus" class="regional-list">
+                            <!-- Regional status populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

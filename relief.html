@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AbhashAI | Relief Operations</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/relief.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="logo-text">AbhashAI</div>
+            </div>
+            
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a href="index.html">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="riskzones.html">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span>Risk Zones</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="analytics.html">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+                <li class="nav-item active">
+                    <a href="relief.html">
+                        <i class="fas fa-hands-helping"></i>
+                        <span>Relief Operations</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="resources.html">
+                        <i class="fas fa-boxes"></i>
+                        <span>Resources</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="settings.html">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <div class="system-status">
+                    <div class="status-indicator online"></div>
+                    <span>System Online</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <h1>Relief Operations Management</h1>
+                    <div class="last-updated">Last updated: <span id="lastUpdated">Just now</span></div>
+                </div>
+                <div class="header-right">
+                    <div class="operation-controls">
+                        <button class="btn-secondary" id="filterOperations">
+                            <i class="fas fa-filter"></i>
+                            Filter
+                        </button>
+                        <button class="btn-primary" id="newOperation">
+                            <i class="fas fa-plus"></i>
+                            New Operation
+                        </button>
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Bangladesh+Admin&background=4361ee&color=fff" alt="User">
+                        <span>Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Operations Overview -->
+            <section class="operations-overview">
+                <div class="overview-card">
+                    <div class="overview-icon active">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="overview-info">
+                        <h3 id="activeOperations">8</h3>
+                        <p>Active Operations</p>
+                        <div class="overview-trend up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>2 new today</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-icon completed">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="overview-info">
+                        <h3 id="completedOperations">24</h3>
+                        <p>Completed</p>
+                        <div class="overview-trend up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>5 this week</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-icon teams">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="overview-info">
+                        <h3 id="activeTeams">156</h3>
+                        <p>Active Teams</p>
+                        <div class="overview-trend up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>12 deployed</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-icon beneficiaries">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <div class="overview-info">
+                        <h3 id="beneficiaries">45.2K</h3>
+                        <p>Beneficiaries</p>
+                        <div class="overview-trend up">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>2.3K today</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Operations Grid -->
+            <section class="operations-grid">
+                <!-- Active Operations -->
+                <div class="operations-card large">
+                    <div class="card-header">
+                        <h2>Active Relief Operations</h2>
+                        <div class="card-actions">
+                            <button class="btn-icon" id="refreshOperations">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                            <button class="btn-icon" id="exportOperations">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="operations-list" id="activeOperationsList">
+                            <!-- Operations will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Operation Progress -->
+                <div class="operations-card">
+                    <div class="card-header">
+                        <h2>Operation Progress</h2>
+                        <div class="card-actions">
+                            <button class="btn-icon" id="refreshProgress">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="progress-chart-container">
+                            <canvas id="progressChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Deployment -->
+                <div class="operations-card">
+                    <div class="card-header">
+                        <h2>Team Deployment</h2>
+                        <div class="card-actions">
+                            <button class="btn-icon" id="refreshDeployment">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="deployment-stats">
+                            <div class="deployment-item">
+                                <div class="deployment-info">
+                                    <span class="deployment-label">Medical Teams</span>
+                                    <span class="deployment-value">28</span>
+                                </div>
+                                <div class="deployment-bar">
+                                    <div class="deployment-fill medical" style="width: 70%"></div>
+                                </div>
+                            </div>
+                            <div class="deployment-item">
+                                <div class="deployment-info">
+                                    <span class="deployment-label">Rescue Teams</span>
+                                    <span class="deployment-value">18</span>
+                                </div>
+                                <div class="deployment-bar">
+                                    <div class="deployment-fill rescue" style="width: 45%"></div>
+                                </div>
+                            </div>
+                            <div class="deployment-item">
+                                <div class="deployment-info">
+                                    <span class="deployment-label">Logistics Teams</span>
+                                    <span class="deployment-value">42</span>
+                                </div>
+                                <div class="deployment-bar">
+                                    <div class="deployment-fill logistics" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            <div class="deployment-item">
+                                <div class="deployment-info">
+                                    <span class="deployment-label">Assessment Teams</span>
+                                    <span class="deployment-value">15</span>
+                                </div>
+                                <div class="deployment-bar">
+                                    <div class="deployment-fill assessment" style="width: 60%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resource Distribution -->
+                <div class="operations-card">
+                    <div class="card-header">
+                        <h2>Resource Distribution</h2>
+                        <div class="card-actions">
+                            <button class="btn-icon" id="refreshDistribution">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="distribution-chart-container">
+                            <canvas id="distributionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activities -->
+                <div class="operations-card">
+                    <div class="card-header">
+                        <h2>Recent Activities</h2>
+                        <div class="card-actions">
+                            <button class="btn-icon" id="refreshActivities">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="activities-list" id="recentActivities">
+                            <!-- Activities will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Operation Timeline -->
+                <div class="operations-card">
+                    <div class="card-header">
+                        <h2>Operation Timeline</h2>
+                        <div class="card-actions">
+                            <button class="btn-icon" id="refreshTimeline">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="timeline" id="operationTimeline">
+                            <!-- Timeline items will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Actions Panel -->
+            <section class="quick-actions">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Quick Actions</h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="action-grid">
+                            <button class="action-card" id="deployTeam">
+                                <div class="action-icon">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                                <div class="action-content">
+                                    <h3>Deploy Team</h3>
+                                    <p>Send new relief team to affected area</p>
+                                </div>
+                            </button>
+                            <button class="action-card" id="allocateResources">
+                                <div class="action-icon">
+                                    <i class="fas fa-box-open"></i>
+                                </div>
+                                <div class="action-content">
+                                    <h3>Allocate Resources</h3>
+                                    <p>Distribute supplies to operations</p>
+                                </div>
+                            </button>
+                            <button class="action-card" id="createOperation">
+                                <div class="action-icon">
+                                    <i class="fas fa-plus-circle"></i>
+                                </div>
+                                <div class="action-content">
+                                    <h3>New Operation</h3>
+                                    <p>Start new relief operation</p>
+                                </div>
+                            </button>
+                            <button class="action-card" id="generateReport">
+                                <div class="action-icon">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                                <div class="action-content">
+                                    <h3>Generate Report</h3>
+                                    <p>Create operation status report</p>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/relief.js"></script>
+</body>
+</html>

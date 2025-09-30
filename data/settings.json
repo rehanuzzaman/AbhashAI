@@ -1,0 +1,23 @@
+{
+  "settings": {
+    "version": "2.1.0",
+    "lastUpdated": "2024-01-15T14:30:00Z",
+    "autoSave": true
+  },
+  "general": {
+    "systemLanguage": "en",
+    "timezone": "Asia/Dhaka",
+    "dateFormat": "dd/mm/yyyy",
+    "refreshRate": 5
+  },
+  "notifications": {
+    "email": true,
+    "push": true,
+    "sms": false
+  },
+  "data": {
+    "retention": 365,
+    "autoBackup": true,
+    "backupFrequency": "weekly"
+  }
+}

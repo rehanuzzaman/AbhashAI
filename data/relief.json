@@ -1,0 +1,26 @@
+{
+  "reliefOperations": {
+    "title": "Bangladesh Relief Operations",
+    "lastUpdated": "2024-01-15T14:30:00Z",
+    "settings": {
+      "autoRefresh": true,
+      "notifications": true,
+      "exportFormat": "pdf"
+    }
+  },
+  "operations": [
+    {
+      "id": 1,
+      "name": "Sylhet Flood Relief 2024",
+      "type": "flood",
+      "status": "active",
+      "location": "Sylhet Division"
+    }
+  ],
+  "teams": {
+    "medical": 28,
+    "rescue": 18,
+    "logistics": 42,
+    "assessment": 15
+  }
+}

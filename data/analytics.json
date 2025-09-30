@@ -1,0 +1,27 @@
+{
+  "analytics": {
+    "title": "Bangladesh Disaster Analytics",
+    "timeRange": "30d",
+    "lastUpdated": "2024-01-15T14:30:00Z"
+  },
+  "overview": {
+    "totalIncidents": 156,
+    "totalAffected": 2300000,
+    "economicLoss": 125000000,
+    "avgResponseTime": 4.2
+  },
+  "charts": {
+    "incidentTrends": {
+      "enabled": true,
+      "type": "line"
+    },
+    "regionalImpact": {
+      "enabled": true,
+      "type": "bar"
+    },
+    "disasterTypes": {
+      "enabled": true,
+      "type": "doughnut"
+    }
+  }
+}
